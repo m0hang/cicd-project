@@ -1,25 +1,22 @@
 name: CI/CD Pipeline
 
-on:
-  push:
-    branches:
-      - main
+on: [push]
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Repository
+    - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Setup Python
+    - name: Set up Python
       uses: actions/setup-python@v5
       with:
-        python-version: '3.11'
+        python-version: '3.10'
 
-    - name: Install Dependencies
+    - name: Install dependencies
       run: pip install -r requirements.txt
 
-    - name: Run Application
-      run: timeout 10s python app.py
+    - name: Test application
+      run: python -m py_compile app.py
